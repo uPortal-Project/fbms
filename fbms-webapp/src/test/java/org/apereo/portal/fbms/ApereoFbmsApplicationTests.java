@@ -18,23 +18,20 @@
  */
 package org.apereo.portal.fbms;
 
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
 
-@RunWith(SpringRunner.class)
 @SpringBootTest
 public class ApereoFbmsApplicationTests {
 
 	/**
-	 * Annotated with <code>@Ignore</code> because there are things in the application context
+	 * Annotated with <code>@Disabled</code> because there are things in the application context
 	 * (e.g. data sources) that will not load properly in tests.  We should define tests properly
 	 * to use them in FBMS.
 	 */
 	@Test
-	@Ignore
+	@Disabled
 	public void contextLoads() {
 	}
 
