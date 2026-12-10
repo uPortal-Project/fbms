@@ -1,3 +1,12 @@
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
+    }
+}
+
 plugins {
 //    On hold:  https://github.com/drewwills/fbms/issues/34
 //    id "com.github.hierynomus.license" version "0.14.0"
@@ -14,12 +23,24 @@ subprojects {
 //  apply plugin: 'license' // On hold https://github.com/drewwills/fbms/issues/34
     apply plugin: 'maven'   // Adds the 'install' task
     apply plugin: 'signing'
+    apply plugin: 'io.spring.dependency-management'
 
     sourceCompatibility = 11
 
     repositories {
         mavenCentral()
         mavenLocal()
+    }
+
+    /*
+     * Spring Boot's BOM is the single source of truth for the versions of the libraries it
+     * manages.  fbms-webapp gets this from the Boot plugin; importing it here as well means
+     * fbms-core compiles and tests against the same versions the WAR actually ships.
+     */
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+        }
     }
 
 // On hold:  https://github.com/drewwills/fbms/issues/34
