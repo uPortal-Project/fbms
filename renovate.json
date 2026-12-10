@@ -7,5 +7,12 @@
     "gradle": {
       "enabled": true
     },
-    "renovateFork": true
+    "renovateFork": true,
+    "packageRules": [
+      {
+        "description": "Spring Boot's BOM governs every managed dependency version here, so a Boot bump moves all of them at once. Boot 3 also requires Java 17, while FBMS and the uPortal fleet target Java 11.",
+        "matchPackagePrefixes": ["org.springframework.boot:"],
+        "allowedVersions": "<3.0.0"
+      }
+    ]
 }

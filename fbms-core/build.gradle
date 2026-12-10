@@ -4,29 +4,30 @@ apply plugin: 'java'
 
 dependencies {
     /*
-     * This list parrots the required (mostly transitive) dependencies from fbms-webapp;  I wish
-     * there were a good way to get the version numbers from there.
+     * This list parrots the required (mostly transitive) dependencies from fbms-webapp.  The
+     * versions come from the spring-boot-dependencies BOM imported in the root build.gradle, so
+     * this module is built and tested against exactly what the WAR ships.
      */
-    compile "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
-    compile "org.apache.commons:commons-lang3:${commonsLang3Version}"
-    compile "org.hibernate:hibernate-core:${hibernateVersion}"
+    compile 'com.fasterxml.jackson.core:jackson-databind'
+    compile 'org.apache.commons:commons-lang3'
+    compile 'org.hibernate:hibernate-core'
     compile "org.jasig.portal:uPortal-soffit-renderer:${uPortalVersion}"
-    compile "org.slf4j:slf4j-api:${slf4jVersion}"
-    compile "org.springframework.data:spring-data-jpa:${springDataJpaVersion}"
-    compile "org.springframework:spring-beans:${springVersion}"
-    compile "org.springframework:spring-context:${springVersion}"
-    compile "org.springframework:spring-web:${springVersion}"
-    compile "org.springframework.security:spring-security-core:${springSecurityVersion}"
+    compile 'org.slf4j:slf4j-api'
+    compile 'org.springframework.data:spring-data-jpa'
+    compile 'org.springframework:spring-beans'
+    compile 'org.springframework:spring-context'
+    compile 'org.springframework:spring-web'
+    compile 'org.springframework.security:spring-security-core'
 
     compile "javax.annotation:javax.annotation-api:${annotationApiVersion}"
     compileOnly "javax.servlet:javax.servlet-api:${servletApiVersion}"
 
     // JUnit 5 dependencies
-    testImplementation "org.junit.jupiter:junit-jupiter-api:${junit5Version}"
-    testImplementation "org.junit.jupiter:junit-jupiter-engine:${junit5Version}"
-    testImplementation "org.junit.jupiter:junit-jupiter-migrationsupport:${junit5Version}"
-    testImplementation "org.junit.platform:junit-platform-runner:${junitPlatformVersion}"
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testImplementation 'org.junit.jupiter:junit-jupiter-engine'
+    testImplementation 'org.junit.jupiter:junit-jupiter-migrationsupport'
+    testImplementation 'org.junit.platform:junit-platform-runner'
 
     testImplementation "javax.servlet:javax.servlet-api:${servletApiVersion}"
-    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    testImplementation 'org.mockito:mockito-core'
 }
