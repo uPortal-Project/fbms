@@ -1,6 +1,6 @@
 buildscript {
     ext {
-        springBootVersion = '2.0.3.RELEASE'
+        springBootVersion = '2.7.18'
     }
     repositories {
         mavenCentral()
@@ -28,8 +28,7 @@ dependencies {
     compile 'org.springframework.boot:spring-boot-starter-security'
     compile 'org.springframework.boot:spring-boot-starter-web'
 
-    compile "io.springfox:springfox-swagger2:${springfoxVersion}"
-    compile "io.springfox:springfox-swagger-ui:${springfoxVersion}"
+    compile "io.springfox:springfox-boot-starter:${springfoxVersion}"
     compile "org.codehaus.janino:janino:${janinoVersion}"
     compile "org.jasig.portal:uPortal-soffit-renderer:${uPortalVersion}"
     providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
@@ -106,4 +105,14 @@ uploadArchives{
             }
         }
     }
+}
+
+/*
+ * Since Spring Boot 2.5 the plain 'war' task produces a '-plain' classifier artifact and only
+ * 'bootWar' produces the main WAR.  Publish the bootWar (as in earlier releases) so consumers
+ * like uPortal-start can keep resolving 'fbms-webapp:<version>@war'.
+ */
+configurations.archives.artifacts.removeAll { it.classifier == 'plain' }
+artifacts {
+    archives bootWar
 }

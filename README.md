@@ -57,7 +57,7 @@ import org.apereo.portal.start.shell.PortalShellInvoker
 
 dependencies {
     impexp configurations.jdbc
-    impexp 'org.springframework.boot:spring-boot-starter-tomcat:2.0.3.RELEASE' // Version should match FBMS
+    impexp 'org.springframework.boot:spring-boot-starter-tomcat:2.7.18' // Version should match FBMS
 }
 
 dataInit {
@@ -161,7 +161,7 @@ Or, if you want to re-initialize all uPortal, portlet and FBMS data:
 Use a SimpleContentPortlet to publish the following HTML markup as a portlet:
 
 ```html
-<script src="/resource-server/webjars/uportal__form-builder/build/static/js/form-builder.js"></script>
+<script src="/resource-server/webjars/uportal__form-builder/dist/form-builder.min.js"></script>
 <form-builder
   fbms-base-url="/fbms"
   fbms-form-fname="<form.fname>"
@@ -286,7 +286,7 @@ org.apereo.portal.fbms.security.deleteAuthority=Portal Administrators
 ## API Documentation
 
 FBMS provides API documentation based on [Swagger][].  You can access the Swagger client at
-`http[s]://hostname[:port]/swagger-ui.html`.
+`http[s]://hostname[:port]/swagger-ui/index.html`.
 
 [uPortal-contrib/form-builder]: https://github.com/uPortal-contrib/form-builder
 [Swagger]: https://swagger.io/

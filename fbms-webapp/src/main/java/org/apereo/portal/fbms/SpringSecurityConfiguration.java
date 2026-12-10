@@ -167,6 +167,7 @@ public class SpringSecurityConfiguration extends WebSecurityConfigurerAdapter {
                  * And the Swagger UI must be reachable as well
                  */
                 .antMatchers(HttpMethod.GET,"/swagger-ui.html").permitAll()
+                .antMatchers(HttpMethod.GET,"/swagger-ui/**").permitAll()
                 .antMatchers(HttpMethod.GET,"/swagger-resources/**").permitAll()
                 .antMatchers(HttpMethod.GET,"/webjars/**").permitAll()
                 .antMatchers(HttpMethod.GET,"/v2/api-docs/**").permitAll()
