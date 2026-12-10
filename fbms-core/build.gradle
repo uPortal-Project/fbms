@@ -18,6 +18,14 @@ dependencies {
     compile "org.springframework:spring-web:${springVersion}"
     compile "org.springframework.security:spring-security-core:${springSecurityVersion}"
 
+    /*
+     * uPortal-soffit-core brings jjwt-api, but its published POM omits the jjwt-impl and
+     * jjwt-jackson runtime artifacts it declares as runtimeOnly.  Without them Jwts.parser()
+     * throws UnknownClassException at runtime.  See uPortal-Project/uPortal#3068.
+     */
+    runtimeOnly "io.jsonwebtoken:jjwt-impl:${jjwtVersion}"
+    runtimeOnly "io.jsonwebtoken:jjwt-jackson:${jjwtVersion}"
+
     compile "javax.annotation:javax.annotation-api:${annotationApiVersion}"
     compileOnly "javax.servlet:javax.servlet-api:${servletApiVersion}"
 
