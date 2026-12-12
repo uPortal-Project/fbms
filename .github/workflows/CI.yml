@@ -27,6 +27,6 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java-version }}
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
       - name: Build and test
         run: ./gradlew check bootWar -S --no-daemon --no-parallel
